@@ -1194,86 +1194,62 @@ function createBarDataset(label, data, backgroundColor) {
 // TOTAL OPERATING INCOME
 // ==========================================
 
-new Chart(
-    document.getElementById("salesGoodsChart"),
-    {
+const salesCanvas = document.getElementById("salesGoodsChart");
 
+if (salesCanvas) {
+    new Chart(salesCanvas, {
         type: "bar",
 
         data: {
-
             labels: ["FY2024", "FY2025", "FY2026"],
 
-            datasets: [
-
-                createBarDataset(
-                    "Total Operating Income (€B)",
-                    [
-                        salesGoods.fy24,
-                        salesGoods.fy25,
-                        salesGoods.fy26
-                    ],
-                    yearColors
-                )
-
-            ]
-
+            datasets: [{
+                label: "Operating Income (€B)",
+                data: [
+                    salesGoods.fy24,
+                    salesGoods.fy25,
+                    salesGoods.fy26
+                ],
+                backgroundColor: yearColors,
+                borderRadius: 5
+            }]
         },
 
         options: {
-
             ...commonOptions,
 
             plugins: {
                 ...commonOptions.plugins,
-                legend: {
-                    display: false
-                }
+                legend: { display: false }
             },
 
             scales: {
-
                 y: {
                     beginAtZero: true,
-                    suggestedMax: 32,
-
-                    grid: {
-                        color: "#F1F5F9"
-                    },
-
                     ticks: {
                         callback: value => "€" + value + "B"
                     }
                 },
-
                 x: {
-                    grid: {
-                        display: false
-                    }
+                    grid: { display: false }
                 }
-
             }
-
         }
-
-    }
-);
+    });
+}
 
 
 // ==========================================
 // WORLDWIDE IKEA RETAIL SALES
-// HISTORICAL HORIZONTAL BAR GRAPH
-// FY2022–FY2026
 // ==========================================
 
-new Chart(
-    document.getElementById("retailSalesChart"),
-    {
+const retailCanvas = document.getElementById("retailSalesChart");
 
+if (retailCanvas) {
+    new Chart(retailCanvas, {
         type: "bar",
 
         data: {
-
             labels: [
                 "FY2022",
                 "FY2023",
@@ -1282,138 +1258,95 @@ new Chart(
                 "FY2026"
             ],
 
-            datasets: [
+            datasets: [{
+                label: "Worldwide Retail Sales (€B)",
 
-                {
-                    label: "Worldwide IKEA Retail Sales (€B)",
+                data: [
+                    financial.worldwideRetailSales.fy22,
+                    financial.worldwideRetailSales.fy23,
+                    financial.worldwideRetailSales.fy24,
+                    financial.worldwideRetailSales.fy25,
+                    financial.worldwideRetailSales.fy26
+                ],
 
-                    data: [
-                        financial.worldwideRetailSales.fy22,
-                        financial.worldwideRetailSales.fy23,
-                        financial.worldwideRetailSales.fy24,
-                        financial.worldwideRetailSales.fy25,
-                        financial.worldwideRetailSales.fy26
-                    ],
-
-                    backgroundColor: historicalSalesColors,
-
-                    borderRadius: 4,
-
-                    barThickness: 27,
-                    maxBarThickness: 32
-                }
-
-            ]
-
+                backgroundColor: historicalSalesColors,
+                borderRadius: 5
+            }]
         },
 
         options: {
-
             ...commonOptions,
 
             indexAxis: "y",
 
             plugins: {
                 ...commonOptions.plugins,
-                legend: {
-                    display: false
-                }
+                legend: { display: false }
             },
 
             scales: {
-
                 x: {
                     beginAtZero: true,
-                    suggestedMax: 52,
-
-                    grid: {
-                        color: "#F1F5F9"
-                    },
-
                     ticks: {
                         callback: value => "€" + value + "B"
                     }
                 },
-
                 y: {
-                    grid: {
-                        display: false
-                    }
+                    grid: { display: false }
                 }
-
             }
-
         }
-
-    }
-);// ==========================================
-// NET PROFIT - HORIZONTAL BAR GRAPH
-// USING EXACT NET RESULT VALUES IN € BILLIONS
+    });
+}
+   // ==========================================
+// NET PROFIT GRAPH
+// EXACT VALUES IN BILLIONS
 // ==========================================
 
-new Chart(
-    document.getElementById("netProfitChart"),
-    {
+const netProfitCanvas = document.getElementById("netProfitChart");
 
+if (netProfitCanvas) {
+    new Chart(netProfitCanvas, {
         type: "bar",
 
         data: {
-
             labels: ["FY2024", "FY2025", "FY2026"],
 
-            datasets: [
+            datasets: [{
+                label: "Net Result (€B)",
 
-                {
-                    label: "Net Result (€B)",
+                data: [
+                    netResults.fy24 / 1000,
+                    netResults.fy25 / 1000,
+                    netResults.fy26 / 1000
+                ],
 
-                    data: [
-                        netResultBillions.fy24,
-                        netResultBillions.fy25,
-                        netResultBillions.fy26
-                    ],
-
-                    backgroundColor: yearColors,
-
-                    borderRadius: 5,
-
-                    barThickness: 32,
-                    maxBarThickness: 36
-                }
-
-            ]
-
+                backgroundColor: yearColors,
+                borderRadius: 5
+            }]
         },
 
         options: {
-
             ...commonOptions,
 
             indexAxis: "y",
 
             plugins: {
                 ...commonOptions.plugins,
-                legend: {
-                    display: false
-                },
+                legend: { display: false },
 
                 tooltip: {
                     callbacks: {
                         label: context =>
-                            "Net Result: €" +
-                            Number(context.raw).toFixed(3) + "B"
+                            "€" + Number(context.raw).toFixed(3) + "B"
                     }
                 }
             },
 
             scales: {
-
                 x: {
                     beginAtZero: true,
                     suggestedMax: 2.5,
-
-                    grid: {
-                        color: "#F1F5F9"
-                    },
 
                     ticks: {
                         callback: value => "€" + value + "B"
@@ -1421,17 +1354,12 @@ new Chart(
                 },
 
                 y: {
-                    grid: {
-                        display: false
-                    }
+                    grid: { display: false }
                 }
-
             }
-
         }
-
-    }
-);
+    });
+}
 
 
 // ==========================================
@@ -1569,7 +1497,6 @@ const geo = financial.geographicalIncome;
 if (geo && geo.regions && geo.fy25 && geo.fy26) {
 
     const geoOptions = {
-
         responsive: true,
         maintainAspectRatio: false,
 
@@ -1578,7 +1505,6 @@ if (geo && geo.regions && geo.fy25 && geo.fy26) {
         },
 
         plugins: {
-
             legend: {
                 position: "bottom",
 
@@ -1592,14 +1518,11 @@ if (geo && geo.regions && geo.fy25 && geo.fy26) {
             },
 
             tooltip: {
-
                 callbacks: {
-
                     label: context => {
 
                         const total = context.dataset.data.reduce(
-                            (a, b) => a + b,
-                            0
+                            (a, b) => a + b, 0
                         );
 
                         const percentage = (
@@ -1609,48 +1532,77 @@ if (geo && geo.regions && geo.fy25 && geo.fy26) {
                         return context.label + ": €" +
                             context.raw.toLocaleString() +
                             "M (" + percentage + "%)";
-
                     }
-
                 }
-
             }
-
         }
+    };
 
-    };    function createGeoChart(id, year, palette) {
 
-        new Chart(
-            document.getElementById(id),
-            {
+    // FY2025
 
-                type: "pie",
+    const fy25Canvas = document.getElementById("fy25GeoChart");
 
-                data: {
+    if (fy25Canvas) {
+        new Chart(fy25Canvas, {
+            type: "pie",
 
-                    labels: geo.regions,
+            data: {
+                labels: geo.regions,
 
-                    datasets: [{
+                datasets: [{
+                    data: geo.fy25.values,
 
-                        data: year.values,
+                    backgroundColor: [
+                        "#1E3A8A",
+                        "#0D9488",
+                        "#F59E0B"
+                    ],
 
-                        backgroundColor: palette,
+                    borderColor: "#FFFFFF",
+                    borderWidth: 3,
+                    hoverOffset: 10
+                }]
+            },
 
-                        borderColor: "#FFFFFF",
-                        borderWidth: 3,
-                        hoverOffset: 10
-
-                    }]
-
-                },
-
-                options: geoOptions
-
-            }
-        );
-
+            options: geoOptions
+        });
     }
 
+
+    // FY2026
+
+    const fy26Canvas = document.getElementById("fy26GeoChart");
+
+    if (fy26Canvas) {
+        new Chart(fy26Canvas, {
+            type: "pie",
+
+            data: {
+                labels: geo.regions,
+
+                datasets: [{
+                    data: geo.fy26.values,
+
+                    backgroundColor: [
+                        "#7C3AED",
+                        "#EC4899",
+                        "#06B6D4"
+                    ],
+
+                    borderColor: "#FFFFFF",
+                    borderWidth: 3,
+                    hoverOffset: 10
+                }]
+            },
+
+            options: geoOptions
+        });
+    }
+
+} else {
+    console.error("Geographical income data is missing.");
+}
 
     // FY2025 COLOUR PALETTE
 
