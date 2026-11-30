@@ -1263,8 +1263,19 @@ window.addEventListener("DOMContentLoaded", function () {
             borderRadius: 4,
 barThickness: 24,
 maxBarThickness: 26,
-categoryPercentage: 0.65,
-barPercentage: 0.75
+function createBarDataset(label, data, backgroundColor) {
+    return {
+        label,
+        data,
+        backgroundColor,
+        borderRadius: 4,
+      barThickness: 34,
+maxBarThickness: 36,
+        categoryPercentage: 0.95,
+        barPercentage: 0.90,
+        grouped: true
+    };
+}
         };
     }
         // ==========================================
@@ -1514,7 +1525,13 @@ createBarDataset(
 
                 options: {
                     ...commonOptions,
-
+    datasets: {
+        bar: {
+            categoryPercentage: 0.95,
+            barPercentage: 0.90,
+            grouped: true
+        }
+    },
                     scales: {
                         y: {
                             beginAtZero: true,
