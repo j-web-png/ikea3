@@ -1,17 +1,17 @@
-
 /**
  * Inter IKEA Group Financial Dataset
  * FY2022–FY2026
  *
  * Financial units: EUR Billions (€B)
- * Geographical income: EUR Millions (€M)
- * Foot traffic: Millions of visits
- * Forestland: Hectares
+ * Exact net result figures: EUR Millions (€M)
+ * Foot traffic: Millions of visitors
+ * Forestlands: Hectares
  */
 
 window.ikeaFinancialData = {
 
     metadata: {
+
         entity: "Inter IKEA Group (Inter IKEA Holding B.V.)",
 
         timePeriod: {
@@ -25,9 +25,13 @@ window.ikeaFinancialData = {
         sampleSizeN: 5,
 
         notes: "Excludes Ingka Group retail operations. Financial figures reported in EUR Billions unless otherwise indicated."
+
     },
 
-    // FINANCIAL METRICS (€B)
+
+    // ==========================================
+    // FINANCIAL METRICS
+    // ==========================================
 
     metrics: [
 
@@ -71,54 +75,27 @@ window.ikeaFinancialData = {
 
     ],
 
-    // NET RESULT
-    // Converted from EUR Millions to EUR Billions
 
-    netResultBillions: {
-        unit: "EUR Billions",
-        fy24: 2.199,
-        fy25: 1.496,
-        fy26: 1.399
-    },
+    // ==========================================
+    // EXACT NET RESULT FIGURES
+    // Original reporting unit: EUR Millions
+    // ==========================================
 
-    // FOOT TRAFFIC
-    // Units: Millions of visits
+    netResultMillions: {
 
-    footTraffic: {
+        unit: "EUR Millions",
 
-        unit: "Million visits",
-
-        fy25: {
-            label: "FY2025",
-            value: 915
-        },
-
-        fy26: {
-            label: "FY2026",
-            value: 913
-        }
+        fy24: 2199,
+        fy25: 1496,
+        fy26: 1399
 
     },
 
-    // FORESTLAND
-    // Units: Hectares
 
-    forestland: {
-
-        unit: "Hectares",
-
-        fy26: {
-            acquisition1: 153000,
-            acquisition2: 24000
-        },
-
-        total: 345000,
-        totalLabel: "Approximately 345,000 hectares"
-
-    },
-
-    // GEOGRAPHICAL DISTRIBUTION OF OPERATING INCOME
-    // Units: EUR Millions
+    // ==========================================
+    // GEOGRAPHICAL DISTRIBUTION
+    // Operating Income: EUR Millions
+    // ==========================================
 
     geographicalIncome: {
 
@@ -131,21 +108,40 @@ window.ikeaFinancialData = {
         ],
 
         fy25: {
+
             label: "FY2025",
-            values: [1177, 14452, 10677],
+
+            values: [
+                1177,
+                14452,
+                10677
+            ],
+
             total: 26306
+
         },
 
         fy26: {
+
             label: "FY2026",
-            values: [1292, 14240, 10332],
+
+            values: [
+                1292,
+                14240,
+                10332
+            ],
+
             total: 25864
+
         }
 
     },
 
+
+    // ==========================================
     // WORLDWIDE IKEA RETAIL SALES
-    // Units: EUR Billions
+    // EUR Billions
+    // ==========================================
 
     worldwideRetailSales: {
 
@@ -159,20 +155,68 @@ window.ikeaFinancialData = {
 
     },
 
+
+    // ==========================================
+    // WORLDWIDE FOOT TRAFFIC
+    // Millions of visitors
+    // ==========================================
+
+    footTraffic: {
+
+        unit: "Millions of visitors",
+
+        fy25: 915,
+        fy26: 913,
+
+        absoluteChange: -2,
+
+        description: "Worldwide IKEA customer foot traffic."
+
+    },
+
+
+    // ==========================================
+    // BALTIC FORESTLANDS
+    // Hectares
+    // ==========================================
+
+    balticForestlands: {
+
+        unit: "Hectares",
+
+        currentlyOwned: 345000,
+
+        currentlyOwnedLabel: "Over 345,000",
+
+        fy26Acquired: 150000,
+
+        expected: 24000,
+
+        description: "Baltic forestland ownership, FY2026 acquisitions and expected additional forestland."
+
+    },
+
+
+    // ==========================================
     // FINANCIAL RATIOS
+    // ==========================================
 
     ratios: {
 
         fy25: {
+
             operatingMargin: 6.56,
             netMargin: 5.69,
             avgFTE: 25971
+
         },
 
         fy26: {
+
             operatingMargin: 5.64,
             netMargin: 5.41,
             avgFTE: 26826
+
         }
 
     }
