@@ -1261,10 +1261,10 @@ window.addEventListener("DOMContentLoaded", function () {
             data: data,
             backgroundColor: backgroundColor,
             borderRadius: 4,
-            barThickness: 32,
-            maxBarThickness: 36,
-            categoryPercentage: 0.85,
-            barPercentage: 0.90
+barThickness: 24,
+maxBarThickness: 26,
+categoryPercentage: 0.65,
+barPercentage: 0.75
         };
     }
         // ==========================================
@@ -1492,23 +1492,23 @@ window.addEventListener("DOMContentLoaded", function () {
                     ],
 
                     datasets: [
-                        createBarDataset(
-                            "FY2025 (€B)",
-                            [
-                                rawMaterials.fy25,
-                                otherOpex.fy25
-                            ],
-                            colors.navy
-                        ),
+createBarDataset(
+    "FY2025 (€B)",
+    [
+        rawMaterials.fy25,
+        otherOpex.fy25
+    ],
+    colors.navy
+),
 
-                        createBarDataset(
-                            "FY2026 (€B)",
-                            [
-                                rawMaterials.fy26,
-                                otherOpex.fy26
-                            ],
-                            colors.teal
-                        )
+createBarDataset(
+    "FY2026 (€B)",
+    [
+        rawMaterials.fy26,
+        otherOpex.fy26
+    ],
+    colors.teal
+)
                     ]
                 },
 
