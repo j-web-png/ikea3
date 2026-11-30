@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inter IKEA Group FY24–FY26 Financial Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 270px;
+        }
+
+        .pie-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+        }
+
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .financial-grid .section-card {
+            min-width: 0;
+        }
+
+        .section-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            min-width: 0;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .net-result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .net-result-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* FOOT TRAFFIC AND FORESTLAND */
+
+        .asset-card {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .asset-illustration {
+            width: 100%;
+            height: 145px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .traffic-illustration {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        }
+
+        .forest-illustration {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        }
+
+        .asset-stat {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 9px;
+            text-align: center;
+        }
+
+        .asset-stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .asset-total {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 240px;
+            }
+
+            .pie-container {
+                height: 250px;
+            }
+
+            .financial-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .net-result-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .asset-illustration {
+                height: 125px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 8px !important;
+            }
+
+            section, .section-card {
+                break-inside: avoid;
+            }
+
+            .shadow-sm, .shadow-md {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+<header class="bg-blue-900 text-white shadow-md">
+
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold">
+                Inter IKEA Group Financial Dashboard
+            </h1>
+
+            <p class="text-blue-200 text-sm mt-1">
+                Financial Performance Comparison: FY2024–FY2026
+            </p>
+        </div>
+
+        <div class="bg-blue-800 px-4 py-2 rounded-lg text-sm border border-blue-700">
+            <strong>Sample Size (N):</strong> 3 Years |
+            <strong>Source:</strong> FY26 Annual Report
+        </div>
+
+    </div>
+
+</header>
+
+<main class="max-w-7xl mx-auto px-4 md:px-6 py-5 space-y-5">
+
+
+    <!-- KEY FINANCIAL METRICS -->
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Worldwide IKEA Retail Sales
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                €43.8B
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY26 | ▼ €0.8B vs FY25
+            </p>
+        </div>
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Total Operating Income
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                €25.864B
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY26 | ▼ 1.68% vs FY25
+            </p>
+        </div>
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Net Profit
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                €1.40B
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY26 | ▼ 6.48% vs FY25
+            </p>
+        </div>
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Operating Margin
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                5.64%
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY26 | ▼ 0.92 pp vs FY25
+            </p>
+        </div>
+
+    </section>
+
+    <!-- TOP ROW: OPERATING INCOME AND RETAIL SALES -->
+
+    <section class="financial-grid">
+
+        <div class="section-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Total Operating Income (€B)
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-3">
+                Comparison of total operating income across FY2024–FY2026.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="salesGoodsChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <div class="section-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Worldwide IKEA Retail Sales (€B)
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-3">
+                Historical comparison of worldwide IKEA retail sales across FY2022–FY2026.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="retailSalesChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- COST STRUCTURE AND RECOMMENDATIONS SIDE BY SIDE -->
+
+    <section class="financial-grid">
+
+
+        <!-- RAW MATERIALS AND OPEX -->
+
+        <div class="section-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Raw Materials, Consumables & Other Operating Expenses (€B)
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-3">
+                Comparison of raw materials and consumables against other operating expenses and labour.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="costComparisonChart"></canvas>
+            </div>
+
+        </div>
+
+
+
+        <!-- STRATEGIC RECOMMENDATIONS -->
+
+        <section class="section-card bg-slate-900 text-white">
+
+            <h2 class="text-lg font-bold mb-5 text-blue-400">
+                Strategic Recommendations
+            </h2>
+
+            <div class="space-y-5 text-sm text-slate-300">
+
+
+                <!-- RECOMMENDATION 1 -->
+
+                <div>
+
+                    <h3 class="font-bold text-white mb-2">
+                        1. Cap Non-Core OpEx
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-2">
+
+                        <li>
+                            Review discretionary spending and eliminate non-essential operational costs.
+                        </li>
+
+                        <li>
+                            Introduce departmental spending limits and monitor monthly expenditure.
+                        </li>
+
+                        <li>
+                            Improve operational efficiency without compromising product quality.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- RECOMMENDATION 2 -->
+
+                <div>
+
+                    <h3 class="font-bold text-white mb-2">
+                        2. Vertical Integration
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-2">
+
+                        <li>
+                            Strengthen supplier relationships to improve procurement efficiency.
+                        </li>
+
+                        <li>
+                            Reduce reliance on external suppliers where economically viable.
+                        </li>
+
+                        <li>
+                            Improve supply-chain control to reduce material and logistics costs.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- RECOMMENDATION 3 -->
+
+                <div>
+
+                    <h3 class="font-bold text-white mb-2">
+                        3. Improve Production Capacity
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-2">
+
+                        <li>
+                            Invest in modern production equipment and manufacturing technology.
+                        </li>
+
+                        <li>
+                            Optimise production processes to increase output and reduce waste.
+                        </li>
+
+                        <li>
+                            Strengthen sales forecasting and demand planning to align production capacity with customer demand.
+                        </li>
+
+                        <li>
+                            Develop sales growth initiatives to increase revenue by attracting new customers and encouraging repeat purchases.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+
+    <!-- ANALYSIS & SPLIT GRAPH INSIGHTS
+         BELOW COST STRUCTURE AND STRATEGIC RECOMMENDATIONS -->
+
+    <section class="section-card">
+
+        <h2 class="text-lg font-bold text-slate-900 mb-4">
+            Analysis & Split Graph Insights
+        </h2>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-slate-100 text-slate-700">
+
+                    <tr>
+
+                        <th class="p-3 rounded-l-lg">
+                            Financial Metric
+                        </th>
+
+                        <th class="p-3">
+                            FY2024
+                        </th>
+
+                        <th class="p-3">
+                            FY2025
+                        </th>
+
+                        <th class="p-3">
+                            FY2026
+                        </th>
+
+                        <th class="p-3 rounded-r-lg">
+                            FY24–FY26 Change
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+
+                    <tr>
+
+                        <td class="p-3 font-semibold">
+                            Retail Sales (€B)
+                        </td>
+
+                        <td class="p-3">45.10</td>
+
+                        <td class="p-3">44.60</td>
+
+                        <td class="p-3">43.80</td>
+
+                        <td class="p-3 text-red-600 font-semibold">
+                            −1.30B
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td class="p-3 font-semibold">
+                            Total Operating Income (€B)
+                        </td>
+
+                        <td class="p-3">26.538</td>
+
+                        <td class="p-3">26.306</td>
+
+                        <td class="p-3">25.864</td>
+
+                        <td class="p-3 text-red-600 font-semibold">
+                            −0.674B
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td class="p-3 font-semibold">
+                            Net Profit (€B)
+                        </td>
+
+                        <td class="p-3">2.20</td>
+
+                        <td class="p-3">1.50</td>
+
+                        <td class="p-3">1.40</td>
+
+                        <td class="p-3 text-red-600 font-semibold">
+                            −0.80B
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td class="p-3 font-semibold">
+                            Operating Margin (%)
+                        </td>
+
+                        <td class="p-3">—</td>
+
+                        <td class="p-3">6.56</td>
+
+                        <td class="p-3">5.64</td>
+
+                        <td class="p-3 text-red-600 font-semibold">
+                            −0.92 pp
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- NET PROFIT -->
+
+    <section class="section-card">
+
+        <h2 class="text-lg font-bold text-slate-900 mb-2">
+            Net Profit (€B)
+        </h2>
+
+        <p class="text-sm text-slate-600 mb-3">
+            Comparison of net profit across FY2024–FY2026.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="netProfitChart"></canvas>
+        </div>
+
+
+        <!-- NET RESULT IN BILLIONS -->
+
+        <div class="mt-5 border-t border-slate-200 pt-5">
+
+            <h3 class="text-base font-bold text-slate-900 mb-3">
+                Net Result by Financial Year (€ Billions)
+            </h3>
+
+            <div class="net-result-grid">
+
+                <div class="net-result-item">
+
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2024
+                    </p>
+
+                    <p id="netResultFY24" class="text-xl font-bold text-slate-900 mt-2">
+                        €2.199B
+                    </p>
+
+                </div>
+
+
+                <div class="net-result-item">
+
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2025
+                    </p>
+
+                    <p id="netResultFY25" class="text-xl font-bold text-slate-900 mt-2">
+                        €1.496B
+                    </p>
+
+                </div>
+
+
+                <div class="net-result-item">
+
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2026
+                    </p>
+
+                    <p id="netResultFY26" class="text-xl font-bold text-slate-900 mt-2">
+                        €1.399B
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOT TRAFFIC AND FORESTLAND ACQUIRED -->
+
+    <section class="financial-grid">
+
+        <!-- FOOT TRAFFIC -->
+
+        <div class="section-card asset-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-1">
+                Worldwide Foot Traffic
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-4">
+                Comparison of reported foot traffic across FY2025 and FY2026.
+            </p>
+
+            <!-- PEOPLE ILLUSTRATION -->
+
+            <div class="asset-illustration traffic-illustration">
+
+                <svg viewBox="0 0 360 145"
+                     width="100%"
+                     height="145"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Illustration of people representing foot traffic">
+
+                    <path d="M0 125 H360"
+                          stroke="#93C5FD"
+                          stroke-width="2"/>
+
+                    <!-- Person 1 -->
+
+                    <circle cx="75" cy="36" r="13" fill="#1E3A8A"/>
+
+                    <path d="M75 53 L75 92 M75 65 L53 82 M75 65 L97 82 M75 92 L59 121 M75 92 L92 121"
+                          stroke="#1E3A8A"
+                          stroke-width="9"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                    <!-- Person 2 -->
+
+                    <circle cx="155" cy="29" r="14" fill="#0D9488"/>
+
+                    <path d="M155 47 L155 92 M155 59 L133 78 M155 59 L178 77 M155 92 L140 121 M155 92 L173 121"
+                          stroke="#0D9488"
+                          stroke-width="10"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                </svg>
+
+            </div>
+
+                    <!-- Person 3 -->
+
+                    <circle cx="240" cy="37" r="13" fill="#F59E0B"/>
+
+                    <path d="M240 54 L240 92 M240 65 L220 80 M240 65 L261 80 M240 92 L226 121 M240 92 L255 121"
+                          stroke="#D97706"
+                          stroke-width="9"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                    <!-- Person 4 -->
+
+                    <circle cx="310" cy="45" r="11" fill="#7C3AED"/>
+
+                    <path d="M310 59 L310 94 M310 68 L294 82 M310 68 L326 82 M310 94 L299 121 M310 94 L322 121"
+                          stroke="#7C3AED"
+                          stroke-width="8"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                </svg>
+
+            </div>
+
+            <!-- FOOT TRAFFIC VALUES -->
+
+            <div class="grid grid-cols-2 gap-3">
+
+                <div class="asset-stat">
+
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2025
+                    </p>
+
+                    <p class="asset-stat-value">
+                        915M
+                    </p>
+
+                    <p class="text-xs text-slate-500">
+                        Visits
+                    </p>
+
+                </div>
+
+
+                <div class="asset-stat">
+
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2026
+                    </p>
+
+                    <p class="asset-stat-value">
+                        913M
+                    </p>
+
+                    <p class="text-xs text-slate-500">
+                        Visits
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="text-xs text-slate-500 mt-3">
+                Foot traffic decreased by approximately 2 million visits year over year.
+            </p>
+
+        </div>
+
+        <!-- FORESTLAND ACQUIRED -->
+
+        <div class="section-card asset-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-1">
+                Forestland Acquired
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-4">
+                Forestland acquisition figures and approximate total landholding.
+            </p>
+
+            <!-- FOREST ILLUSTRATION -->
+
+            <div class="asset-illustration forest-illustration">
+
+                <svg viewBox="0 0 360 145"
+                     width="100%"
+                     height="145"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Illustration of forest trees">
+
+                    <path d="M0 126 Q90 112 180 126 T360 126 V145 H0 Z"
+                          fill="#A7F3D0"/>
+
+                    <!-- Tree 1 -->
+
+                    <rect x="66" y="83" width="13" height="45" rx="3"
+                          fill="#92400E"/>
+
+                    <path d="M72 15 L36 83 H108 Z"
+                          fill="#166534"/>
+
+                    <path d="M72 36 L44 94 H100 Z"
+                          fill="#15803D"/>
+
+                    <!-- Tree 2 -->
+
+                    <rect x="164" y="71" width="15" height="57" rx="3"
+                          fill="#92400E"/>
+
+                    <path d="M171 4 L128 77 H214 Z"
+                          fill="#14532D"/>
+
+                    <path d="M171 31 L139 91 H203 Z"
+                          fill="#15803D"/>
+
+                </svg>
+
+            </div>
+
+                    <!-- Tree 3 -->
+
+                    <rect x="268" y="84" width="13" height="44" rx="3"
+                          fill="#92400E"/>
+
+                    <path d="M274 17 L238 84 H310 Z"
+                          fill="#166534"/>
+
+                    <path d="M274 39 L247 96 H301 Z"
+                          fill="#16A34A"/>
+
+                    <!-- Small plants -->
+
+                    <path d="M22 122 Q16 104 8 108 M22 122 Q28 104 37 109"
+                          stroke="#15803D"
+                          stroke-width="4"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                    <path d="M334 122 Q327 104 319 109 M334 122 Q342 105 351 109"
+                          stroke="#15803D"
+                          stroke-width="4"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+            <!-- FY2026 ACQUISITIONS -->
+
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-3">
+                FY2026 Acquisitions
+            </p>
+
+            <div class="grid grid-cols-2 gap-3">
+
+                <div class="asset-stat">
+
+                    <p class="asset-stat-value">
+                        153,000
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-1">
+                        Hectares acquired
+                    </p>
+
+                </div>
+
+
+                <div class="asset-stat">
+
+                    <p class="asset-stat-value">
+                        24,000
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-1">
+                        Additional hectares
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TOTAL FORESTLAND -->
+
+            <div class="asset-total">
+
+                <p class="text-xs uppercase tracking-wider text-green-800 font-semibold">
+                    Approximate Total Forestland
+                </p>
+
+                <p class="text-2xl font-extrabold text-green-900 mt-1">
+                    345,000 hectares
+                </p>
+
+                <p class="text-xs text-green-800 mt-1">
+                    Reported approximate total landholding.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GEOGRAPHICAL DISTRIBUTION OF OPERATING INCOME -->
+
+    <section class="section-card">
+
+        <h2 class="text-lg font-bold text-slate-900">
+            Geographical Distribution of Operating Income
+        </h2>
+
+        <p class="text-sm text-slate-600 mt-1 mb-4">
+            Comparison of regional operating income in EUR millions.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="border border-slate-100 rounded-lg p-3">
+
+                <h3 class="text-center font-bold mb-2">
+                    FY2025
+                </h3>
+
+                <div class="pie-container">
+                    <canvas id="fy25GeoChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="border border-slate-100 rounded-lg p-3">
+
+                <h3 class="text-center font-bold mb-2">
+                    FY2026
+                </h3>
+
+                <div class="pie-container">
+                    <canvas id="fy26GeoChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="bg-slate-900 text-slate-400 py-4 mt-6 border-t border-slate-800">
+
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs">
+
+        <p>
+            Data Source: Inter IKEA Holding B.V. Annual Report FY26
+            and supplied FY2024 financial figures.
+            Financial figures reported in EUR billions unless otherwise indicated.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+// ==========================================
+// LOAD FINANCIAL DATA
+// ==========================================
+
+const financial = window.ikeaFinancialData;
+
+if (!financial) {
+    throw new Error(
+        "data.js was not loaded. Check that it is in the same folder as index.html."
+    );
+}
+
+const getMetric = name => financial.metrics.find(
+    item => item.category === name
+);
+
+const salesGoods = getMetric("Total Operating Income");
+const rawMaterials = getMetric("Cost of Raw Materials & Consumables");
+const otherOpex = getMetric("Other Operating Expenses & Labour");
+const netProfit = getMetric("Net Profit");
+
+const colors = {
+    navy: "#1E3A8A",
+    teal: "#0D9488",
+    amber: "#F59E0B",
+    purple: "#8B5CF6",
+    red: "#EF4444",
+    green: "#16A34A",
+    blue: "#3B82F6",
+    pink: "#EC4899",
+    grey: "#94A3B8"
+};
+
+const yearColors = [
+    colors.navy,
+    colors.teal,
+    colors.amber
+];
+
+const historicalSalesColors = [
+    colors.purple,
+    colors.blue,
+    colors.navy,
+    colors.teal,
+    colors.amber
+];
+
+</script>
