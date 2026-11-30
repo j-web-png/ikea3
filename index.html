@@ -1171,6 +1171,8 @@ const valueLabels = {
 };
 
 Chart.register(valueLabels);// ==========================================
+
+    
 // COMMON BAR DATASET SETTINGS
 // ==========================================
 
@@ -1602,39 +1604,6 @@ if (geo && geo.regions && geo.fy25 && geo.fy26) {
 
 } else {
     console.error("Geographical income data is missing.");
-}
-
-    // FY2025 COLOUR PALETTE
-
-    createGeoChart(
-        "fy25GeoChart",
-        geo.fy25,
-        [
-            "#1E3A8A",
-            "#0D9488",
-            "#F59E0B"
-        ]
-    );
-
-
-    // FY2026 COLOUR PALETTE
-
-    createGeoChart(
-        "fy26GeoChart",
-        geo.fy26,
-        [
-            "#7C3AED",
-            "#EC4899",
-            "#06B6D4"
-        ]
-    );
-
-} else {
-
-    console.warn(
-        "Geographical income data is missing from data.js."
-    );
-
 }
 
 </script>
