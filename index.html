@@ -1254,30 +1254,21 @@ window.addEventListener("DOMContentLoaded", function () {
     // COMMON BAR DATASET
     // ==========================================
 
-    function createBarDataset(label, data, backgroundColor) {
-
-        return {
-            label: label,
-            data: data,
-            backgroundColor: backgroundColor,
-            borderRadius: 4,
-barThickness: 24,
-maxBarThickness: 26,
 function createBarDataset(label, data, backgroundColor) {
+
     return {
-        label,
-        data,
-        backgroundColor,
+        label: label,
+        data: data,
+        backgroundColor: backgroundColor,
         borderRadius: 4,
-      barThickness: 34,
-maxBarThickness: 36,
+        barThickness: 34,
+        maxBarThickness: 36,
         categoryPercentage: 0.95,
         barPercentage: 0.90,
         grouped: true
     };
+
 }
-        };
-    }
         // ==========================================
     // TOTAL OPERATING INCOME
     // ==========================================
